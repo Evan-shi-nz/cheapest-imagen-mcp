@@ -2,20 +2,21 @@
 /**
  * cheapest-imagen-mcp — Zero-dependency Model Context Protocol (MCP) server over stdio.
  * Calls Cheapest Imagen's OpenAI-compatible Image API (https://api.cheapestimagen.com/v1).
+ * Maintained by Evan Shi (https://evanshi.nz | https://x.com/EvanShi_nz).
  */
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, extname, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 
 const DEFAULT_BASE_URL = 'https://api.cheapestimagen.com/v1';
-const SERVER_INFO = { name: 'cheapest-imagen-mcp', version: '0.1.0' };
+const SERVER_INFO = { name: 'cheapest-imagen-mcp', version: '0.2.0' };
 const PROTOCOL_VERSION = '2024-11-05';
 
 export const TOOLS = [
   {
     name: 'generate_image',
     description:
-      'Generate one or more AI images using GPT Image 2 / 2.5 / 2.6 or Nano Banana 2 / 2.1 / Pro via Cheapest Imagen (from $0.008/image). Returns direct image URL(s) valid for 72 hours, and optionally saves the image to a local file.',
+      'Generate one or more AI images using OpenAI GPT Image 2 / 2.5 / 2.6 (including Flare & Sunburst) or Google Nano Banana 3 (native up to 8K) / Pro / 2.1 / 2 via Cheapest Imagen (from $0.008/image). Returns direct image URL(s) valid for 72 hours, and optionally saves the first image to a local file.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -26,30 +27,32 @@ export const TOOLS = [
         model: {
           type: 'string',
           description:
-            'Model ID. Free-trial eligible (1K, 8 credits): gpt-image-2, gpt-image-2.5, gpt-image-2.6. High-res 1K-4K: nano-banana-2 (12), nano-banana-2.1 (12), nano-banana-pro (20), gpt-image-2-adobe (20), gpt-image-2.6-flare (20), gpt-image-2.6-sunburst (25).',
+            'Model ID (all 11 core models support 1K free trial with 40 sign-up credits). OpenAI: gpt-image-2 (8 cr, 1K-4K), gpt-image-2.5 (8 cr, 1K), gpt-image-2.5-flare (20 cr, 1K-4K), gpt-image-2.5-sunburst (25 cr, 1K-4K), gpt-image-2.6 (8 cr, 1K, PNG/GIF/SVG), gpt-image-2.6-flare (20 cr, 1K-4K), gpt-image-2.6-sunburst (25 cr, 1K-4K). Google: nano-banana-3 (12 cr 1K-4K / 24 cr native 8K, PNG/GIF/SVG), nano-banana-pro (20 cr, 1K-4K), nano-banana-2.1 (12 cr, 1K-4K), nano-banana-2 (12 cr, 1K-4K).',
           default: 'gpt-image-2.6',
         },
         size: {
           type: 'string',
-          description: 'Image dimensions, e.g. "1024x1024", "1536x1024", "1024x1536", "2048x2048", or "auto".',
+          description:
+            'Image dimensions: 1K (e.g. "1024x1024", "1536x1024", "1280x720"), 2K ("2048x2048", "2048x1152"), 4K ("2880x2880", "3840x2160"), native 8K on nano-banana-3 ("8192x8192", "7680x4320"), or "auto".',
           default: '1024x1024',
         },
         quality: {
           type: 'string',
           enum: ['auto', 'low', 'medium', 'high', 'xhigh', 'max'],
-          description: 'Quality level (honoured on -adobe, -flare and -sunburst variants; same price at every quality).',
+          description: 'Quality level (honoured on -flare and -sunburst variants; same price at every quality).',
         },
         output_format: {
           type: 'string',
           enum: ['png', 'jpeg', 'webp', 'gif', 'svg'],
-          description: 'Output file format. png/jpeg/webp work on all models; gif on gpt-image-2.6*; svg on gpt-image-2.6.',
+          description:
+            'Output file format. png/jpeg/webp work on all 11 models; gif on gpt-image-2.6* and nano-banana-3; svg on gpt-image-2.6 and nano-banana-3.',
           default: 'png',
         },
         n: {
           type: 'integer',
           minimum: 1,
           maximum: 4,
-          description: 'Number of images to generate (free trial allows 1 per request).',
+          description: 'Number of images to generate (free trial allows n=1 at 1K; 8K supports n=1).',
           default: 1,
         },
         save_path: {
@@ -63,7 +66,7 @@ export const TOOLS = [
   {
     name: 'edit_image',
     description:
-      'Edit or transform one or more existing images with a text prompt using Cheapest Imagen (/v1/images/edits). Accepts HTTPS image URLs or local file paths.',
+      'Edit or combine one or more existing images (up to 16 reference images, no extra input-token fee) with a text prompt using Cheapest Imagen (/v1/images/edits). Accepts HTTPS image URLs, data URLs, or local file paths.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -79,18 +82,23 @@ export const TOOLS = [
         },
         model: {
           type: 'string',
-          description: 'Model ID to use for editing (default: nano-banana-2.1).',
-          default: 'nano-banana-2.1',
+          description: 'Model ID to use for editing (default: nano-banana-3).',
+          default: 'nano-banana-3',
         },
         size: {
           type: 'string',
-          description: 'Output dimensions, e.g. "1024x1024", "1536x1024", or "auto".',
+          description: 'Output dimensions, e.g. "1024x1024", "2048x2048", "8192x8192" (nano-banana-3), or "auto".',
           default: 'auto',
         },
         output_format: {
           type: 'string',
-          enum: ['png', 'jpeg', 'webp'],
+          enum: ['png', 'jpeg', 'webp', 'gif', 'svg'],
           default: 'png',
+        },
+        input_fidelity: {
+          type: 'string',
+          enum: ['low', 'high'],
+          description: 'Reference detail preservation (supported on GPT Image 2.5 and 2.6 variants).',
         },
         save_path: {
           type: 'string',
@@ -102,7 +110,7 @@ export const TOOLS = [
   },
   {
     name: 'list_models',
-    description: 'List all available image generation models on Cheapest Imagen (GET /v1/models).',
+    description: 'List all 11 core image generation models on Cheapest Imagen (GET /v1/models) with official upstream IDs, supported resolutions, and credit costs.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -153,7 +161,7 @@ export function createHandler({
   async function apiFetch(path, init = {}) {
     if (!apiKey) {
       throw new Error(
-        'Missing CHEAPEST_IMAGEN_API_KEY environment variable. Get a key (5 free images included) at https://cheapestimagen.com/app/api-keys',
+        'Missing CHEAPEST_IMAGEN_API_KEY environment variable. Get a key (40 free trial credits included — works at 1K across all 11 models) at https://cheapestimagen.com/app/api-keys',
       );
     }
     const res = await fetchImpl(`${baseUrl}${path}`, {
@@ -181,13 +189,18 @@ export function createHandler({
     if (name === 'list_models') {
       const data = await apiFetch('/models', { method: 'GET' });
       const items = Array.isArray(data?.data) ? data.data : [];
-      const lines = items.map((m) => `- ${m.id}${m.official_model ? ` (${m.official_model})` : ''}`);
+      const lines = items.map(
+        (m) =>
+          `- ${m.id}${m.official_model ? ` (${m.official_model})` : ''}${
+            Array.isArray(m.resolutions) ? ` [${m.resolutions.join('/')}]` : ''
+          }${m.credits_per_image ? ` — ${m.credits_per_image} credits` : ''}`,
+      );
       return {
         content: [
           {
             type: 'text',
             text: lines.length
-              ? `Available models (${lines.length}):\n${lines.join('\n')}\n\nPricing & sizes: https://cheapestimagen.com/models`
+              ? `Available models (${lines.length}):\n${lines.join('\n')}\n\nPricing, sizes & live status: https://cheapestimagen.com/models`
               : JSON.stringify(data, null, 2),
           },
         ],
@@ -230,12 +243,13 @@ export function createHandler({
       }
       const refs = await Promise.all(args.images.map(toImageRef));
       const payload = {
-        model: args.model || 'nano-banana-2.1',
+        model: args.model || 'nano-banana-3',
         prompt: args.prompt,
         images: refs,
         size: args.size || 'auto',
         output_format: args.output_format || 'png',
         response_format: 'url',
+        ...(args.input_fidelity ? { input_fidelity: args.input_fidelity } : {}),
       };
       const data = await apiFetch('/images/edits', {
         method: 'POST',
