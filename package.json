@@ -1,16 +1,22 @@
 {
   "name": "cheapest-imagen-mcp",
-  "version": "0.1.0",
-  "description": "MCP server for Cheapest Imagen — generate and edit images with GPT Image 2 / 2.5 / 2.6 and Nano Banana 2 / Pro from $0.008/image in Claude Desktop, Cursor, Windsurf and Cherry Studio.",
+  "version": "0.2.0",
+  "description": "Zero-dependency MCP server for Cheapest Imagen — generate & edit images with OpenAI GPT Image 2 / 2.5 / 2.6 and Google Nano Banana 3 (native 8K) / Pro / 2.1 / 2 from $0.008/image in Claude Desktop, Claude Code, Cursor, Windsurf & Cherry Studio.",
   "type": "module",
   "license": "MIT",
+  "author": "Evan Shi <support@cheapestimagen.com> (https://evanshi.nz)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Evan-shi-nz/cheapest-imagen-mcp.git"
+  },
   "bin": {
     "cheapest-imagen-mcp": "./index.mjs"
   },
   "files": [
     "index.mjs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "glama.json"
   ],
   "engines": {
     "node": ">=18.17.0"
@@ -21,17 +27,24 @@
   },
   "keywords": [
     "mcp",
+    "mcp-server",
     "model-context-protocol",
     "ai-image-generation",
+    "image-generation-mcp",
+    "nano-banana-3",
+    "nano-banana-pro",
+    "nano-banana",
     "gpt-image-2",
     "gpt-image-2.6",
-    "nano-banana",
-    "nano-banana-pro",
+    "8k-image-generation",
+    "claude-desktop",
+    "claude-code",
+    "cursor-mcp",
     "openai-images",
     "cheapest-imagen"
   ],
-  "homepage": "https://cheapestimagen.com",
+  "homepage": "https://cheapestimagen.com/mcp",
   "bugs": {
-    "url": "https://cheapestimagen.com/help"
+    "url": "https://github.com/Evan-shi-nz/cheapest-imagen-mcp/issues"
   }
 }
