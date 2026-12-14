@@ -1,7 +1,7 @@
 {
   "name": "cheapest-imagen-mcp",
-  "version": "0.2.0",
-  "description": "Zero-dependency MCP server for Cheapest Imagen — generate & edit images with OpenAI GPT Image 2 / 2.5 / 2.6 and Google Nano Banana 3 (native 8K) / Pro / 2.1 / 2 from $0.008/image in Claude Desktop, Claude Code, Cursor, Windsurf & Cherry Studio.",
+  "version": "0.2.1",
+  "description": "Zero-dependency MCP server for Cheapest Imagen — generate & edit images with OpenAI GPT Image 2 / 2.5 / 2.6 and Google Nano Banana 3 (native 8K) / Pro / 2.1 / 2 from $0.004/image in Claude Desktop, Claude Code, Cursor, Windsurf & Cherry Studio.",
   "type": "module",
   "license": "MIT",
   "author": "Evan Shi <support@cheapestimagen.com> (https://evanshi.nz)",

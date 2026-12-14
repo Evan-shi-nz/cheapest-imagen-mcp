@@ -16,7 +16,7 @@ export const TOOLS = [
   {
     name: 'generate_image',
     description:
-      'Generate one or more AI images using OpenAI GPT Image 2 / 2.5 / 2.6 (including Flare & Sunburst) or Google Nano Banana 3 (native up to 8K) / Pro / 2.1 / 2 via Cheapest Imagen (from $0.008/image). Returns direct image URL(s) valid for 72 hours, and optionally saves the first image to a local file.',
+      'Generate one or more AI images using OpenAI GPT Image 2 / 2.5 / 2.6 (including Flare & Sunburst) or Google Nano Banana 3 (native up to 8K) / Pro / 2.1 / 2 via Cheapest Imagen (from $0.004/image). Returns direct image URL(s) valid for 72 hours, and optionally saves the first image to a local file.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -27,7 +27,7 @@ export const TOOLS = [
         model: {
           type: 'string',
           description:
-            'Model ID (all 11 core models support 1K free trial with 40 sign-up credits). OpenAI: gpt-image-2 (8 cr, 1K-4K), gpt-image-2.5 (8 cr, 1K), gpt-image-2.5-flare (20 cr, 1K-4K), gpt-image-2.5-sunburst (25 cr, 1K-4K), gpt-image-2.6 (8 cr, 1K, PNG/GIF/SVG), gpt-image-2.6-flare (20 cr, 1K-4K), gpt-image-2.6-sunburst (25 cr, 1K-4K). Google: nano-banana-3 (12 cr 1K-4K / 24 cr native 8K, PNG/GIF/SVG), nano-banana-pro (20 cr, 1K-4K), nano-banana-2.1 (12 cr, 1K-4K), nano-banana-2 (12 cr, 1K-4K).',
+            'Model ID. 1K free trial (20 sign-up credits) works on gpt-image-2/2.5/2.6 and nano-banana-*. OpenAI: gpt-image-2, gpt-image-2.5, gpt-image-2.6 (4 cr at 1K, 22 cr at 2K/4K; 2.6 adds GIF/SVG), gpt-image-2.5-flare, gpt-image-2.6-flare (22 cr, 1K-4K, paid only), gpt-image-2.5-sunburst, gpt-image-2.6-sunburst (24 cr, 1K-4K, paid only). Google: nano-banana-3 (12 cr 1K-4K / 24 cr native 8K, PNG/GIF/SVG), nano-banana-pro (15 cr, 1K-4K), nano-banana-2.1 (10 cr, 1K-4K), nano-banana-2 (10 cr, 1K-4K).',
           default: 'gpt-image-2.6',
         },
         size: {
@@ -161,7 +161,7 @@ export function createHandler({
   async function apiFetch(path, init = {}) {
     if (!apiKey) {
       throw new Error(
-        'Missing CHEAPEST_IMAGEN_API_KEY environment variable. Get a key (40 free trial credits included — works at 1K across all 11 models) at https://cheapestimagen.com/app/api-keys',
+        'Missing CHEAPEST_IMAGEN_API_KEY environment variable. Get a key (20 free trial credits included — 5 free 1K GPT Image images) at https://cheapestimagen.com/app/api-keys',
       );
     }
     const res = await fetchImpl(`${baseUrl}${path}`, {

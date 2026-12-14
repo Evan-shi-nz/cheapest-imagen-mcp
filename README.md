@@ -7,9 +7,9 @@
 [![Live Service Status](https://img.shields.io/badge/status-live%20probes-success.svg)](https://cheapestimagen.com/status)
 [![Glama Score](https://glama.ai/mcp/servers/henrybergmann/cheapest-imagen-mcp/badges/score.svg)](https://glama.ai/mcp/servers/henrybergmann/cheapest-imagen-mcp)
 
-**Generate and edit AI images directly inside Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and Cherry Studio** using **OpenAI GPT Image 2 / 2.5 / 2.6** and **Google Nano Banana 3 (native up to 8K) / Pro / 2.1 / 2** — starting at **$0.008 per image**, with **40 free trial credits** included on every new account.
+**Generate and edit AI images directly inside Claude Desktop, Claude Code, Cursor, Windsurf, Cline, and Cherry Studio** using **OpenAI GPT Image 2 / 2.5 / 2.6** and **Google Nano Banana 3 (native up to 8K) / Pro / 2.1 / 2** — starting at **$0.004 per image**, with **20 free trial credits** included on every new account.
 
-> Zero third-party npm dependencies · Single auditable file (`index.mjs`) · Fixed per-image pricing (1K–4K same price, native 8K on Nano Banana 3) · Automatic refunds on failed, timed-out, or content-refused requests.
+> Zero third-party npm dependencies · Single auditable file (`index.mjs`) · Fixed per-image pricing (1K–4K on every model, native 8K on Nano Banana 3) · Automatic refunds on failed, timed-out, or content-refused requests.
 
 **[Website](https://cheapestimagen.com)** · **[Web Studio](https://cheapestimagen.com/app)** · **[API Docs](https://cheapestimagen.com/docs)** · **[All 11 Models](https://cheapestimagen.com/models)** · **[Cost Calculator](https://cheapestimagen.com/image-api-cost-calculator)** · **[Live Status](https://cheapestimagen.com/status)**
 
@@ -23,39 +23,41 @@ Most AI image APIs charge per input token, per reference image, and 3x–10x mor
 
 | Model & Tier | Cheapest Imagen ($100 pack) | Official API / Major Host | Saving |
 | --- | --- | --- | --- |
-| **GPT Image 2** (1K high) | **$8.00** ($0.008/img) | $211.00 (OpenAI) | **-96%** |
-| **GPT Image 2.6** (1K, PNG/GIF/SVG) | **$8.00** ($0.008/img) | $53.00 (OpenAI high) | **-84%** |
+| **GPT Image 2 / 2.5 / 2.6** (1K) | **$4.00** ($0.004/img) | $211.00 (OpenAI GPT Image 2 high) | **-98%** |
+| **GPT Image 2 / 2.5 / 2.6** (2K / 4K) | **$22.00** ($0.022/img) | $107.00 – $712.00 (OpenAI high) | **-79% to -97%** |
+| **GPT Image 2.6** (1K, PNG/GIF/SVG) | **$4.00** ($0.004/img) | $53.00 (OpenAI high) | **-92%** |
 | **Nano Banana 3** (1K / 2K / 4K) | **$12.00** ($0.012/img) | $33.60 – $113.00 (Google Gemini) | **-64% to -89%** |
 | **Nano Banana 3** (**Native 8K**, 8192x8192) | **$24.00** ($0.024/img) | $340.20 (Google Gemini 8K) | **-92%** |
-| **Nano Banana Pro** (1K / 2K / 4K) | **$20.00** ($0.020/img) | $134.00 – $240.00 (Google) / $150.00 (fal.ai & Replicate) | **-85% to -91%** |
+| **Nano Banana 2 / 2.1** (1K / 2K / 4K) | **$10.00** ($0.010/img) | $33.60 – $151.00 (Google Gemini) | **-70% to -93%** |
+| **Nano Banana Pro** (1K / 2K / 4K) | **$15.00** ($0.015/img) | $134.00 – $240.00 (Google) / $150.00 (fal.ai & Replicate) | **-88% to -93%** |
 
-<sub>Transparent pricing note: figures above are at the $100 credit pack ($0.001/credit); in the $10 starter pack a credit is ~$0.0018 (so an 8-credit image is ~$0.014). Paid credits never expire and there is no subscription. If OpenAI's low-quality 1K tier (~$0.006) meets your needs, calling OpenAI directly is cheaper — Cheapest Imagen saves the most on high quality, 2K, 4K, 8K, and multi-image editing. See our [Nano Banana 3 vs GPT Image 2.6 benchmark](https://cheapestimagen.com/compare/nano-banana-3-vs-gpt-image-2.6) and [interactive cost calculator](https://cheapestimagen.com/image-api-cost-calculator).</sub>
+<sub>Transparent pricing note: figures above are at the $100 credit pack ($0.001/credit); in the $10 starter pack (7,500 credits) a credit is ~$0.00133 (so a 4-credit 1K GPT Image is ~$0.0053). Packs: $10 → 7,500, $25 → 20,000, $50 → 45,000, $100 → 100,000 credits. Paid credits never expire and there is no subscription. Our 1K GPT Image price is below even OpenAI's lowest `low` draft tier ($0.006 on GPT Image 2 / 2.5, $0.025 on 2.6). See our [Nano Banana 3 vs GPT Image 2.6 benchmark](https://cheapestimagen.com/compare/nano-banana-3-vs-gpt-image-2.6) and [interactive cost calculator](https://cheapestimagen.com/image-api-cost-calculator).</sub>
 
 ---
 
 ## Supported Models (11 Core Models)
 
-Every new account gets **40 free trial credits** (no credit card required, valid for 7 days) that work at **1K resolution (`n = 1`) across all 11 core models** — enough for up to 5 GPT Image 2.6 images or 3 Nano Banana 3 images directly through MCP or the API.
+Every new account gets **20 free trial credits** (no credit card required, valid for 7 days) that work at **1K resolution (`n = 1`)** — enough for 5 images on GPT Image 2 / 2.5 / 2.6, or 1–2 images on Nano Banana 2 / 2.1 / 3 / Pro, directly through MCP or the API. Flare and Sunburst need paid credits.
 
 | Model ID | Official Upstream Model | Resolutions | Output Formats | Credits | Price ($100 pack) | 1K Free Trial |
 | --- | --- | --- | --- | --- | --- | --- |
 | `nano-banana-3` | Google `gemini-nano-banana-3` | 1K, 2K, 4K, **8K** | PNG, JPEG, WebP, **GIF**, **SVG** | 12 (8K: 24) | $0.012 (8K: $0.024) | Yes (1K) |
-| `nano-banana-pro` | Google `gemini-3-pro-image-preview` | 1K, 2K, 4K | PNG, JPEG, WebP | 20 | $0.020 | Yes (1K) |
-| `nano-banana-2.1` | Google `gemini-nano-banana-2.1` | 1K, 2K, 4K | PNG, JPEG, WebP | 12 | $0.012 | Yes (1K) |
-| `nano-banana-2` | Google `gemini-3.1-flash-image-preview` | 1K, 2K, 4K | PNG, JPEG, WebP | 12 | $0.012 | Yes (1K) |
-| `gpt-image-2.6` | OpenAI `GPT Image 2.6` | 1K | PNG, JPEG, WebP, **GIF**, **SVG** | 8 | $0.008 | Yes (1K) |
-| `gpt-image-2.6-flare` | OpenAI `gpt-image-2.6-flare` | 1K, 2K, 4K | PNG, JPEG, WebP, **GIF** | 20 | $0.020 | Yes (1K) |
-| `gpt-image-2.6-sunburst` | OpenAI `gpt-image-2.6-sunburst` | 1K, 2K, 4K | PNG, JPEG, WebP, **GIF** | 25 | $0.025 | Yes (1K) |
-| `gpt-image-2.5` | OpenAI `GPT Image 2.5` | 1K | PNG, JPEG, WebP | 8 | $0.008 | Yes (1K) |
-| `gpt-image-2.5-flare` | OpenAI `gpt-image-2.5-flare` | 1K, 2K, 4K + custom | PNG, JPEG, WebP | 20 | $0.020 | Yes (1K) |
-| `gpt-image-2.5-sunburst` | OpenAI `gpt-image-2.5-sunburst` | 1K, 2K, 4K | PNG, JPEG, WebP | 25 | $0.025 | Yes (1K) |
-| `gpt-image-2` | OpenAI `gpt-image-2` | 1K, 2K, 4K | PNG, JPEG, WebP | 8 | $0.008 | Yes (1K) |
+| `nano-banana-pro` | Google `gemini-3-pro-image-preview` | 1K, 2K, 4K | PNG, JPEG, WebP | 15 | $0.015 | Yes (1K) |
+| `nano-banana-2.1` | Google `gemini-nano-banana-2.1` | 1K, 2K, 4K | PNG, JPEG, WebP | 10 | $0.010 | Yes (1K) |
+| `nano-banana-2` | Google `gemini-3.1-flash-image-preview` | 1K, 2K, 4K | PNG, JPEG, WebP | 10 | $0.010 | Yes (1K) |
+| `gpt-image-2.6` | OpenAI `GPT Image 2.6` | 1K, 2K, 4K | PNG, JPEG, WebP, **GIF**, **SVG** | 4 (2K/4K: 22) | $0.004 (2K/4K: $0.022) | Yes (1K) |
+| `gpt-image-2.6-flare` | OpenAI `gpt-image-2.6-flare` | 1K, 2K, 4K | PNG, JPEG, WebP, **GIF** | 22 | $0.022 | Paid only |
+| `gpt-image-2.6-sunburst` | OpenAI `gpt-image-2.6-sunburst` | 1K, 2K, 4K | PNG, JPEG, WebP, **GIF** | 24 | $0.024 | Paid only |
+| `gpt-image-2.5` | OpenAI `GPT Image 2.5` | 1K, 2K, 4K | PNG, JPEG, WebP | 4 (2K/4K: 22) | $0.004 (2K/4K: $0.022) | Yes (1K) |
+| `gpt-image-2.5-flare` | OpenAI `gpt-image-2.5-flare` | 1K, 2K, 4K + custom | PNG, JPEG, WebP | 22 | $0.022 | Paid only |
+| `gpt-image-2.5-sunburst` | OpenAI `gpt-image-2.5-sunburst` | 1K, 2K, 4K | PNG, JPEG, WebP | 24 | $0.024 | Paid only |
+| `gpt-image-2` | OpenAI `gpt-image-2` | 1K, 2K, 4K | PNG, JPEG, WebP | 4 (2K/4K: 22) | $0.004 (2K/4K: $0.022) | Yes (1K) |
 
 ---
 
 ## Quick Start
 
-### 1. Get an API Key (40 Free Trial Credits Included)
+### 1. Get an API Key (20 Free Trial Credits Included)
 
 Create a key (starts with `sk-cheap-`) at **[cheapestimagen.com/app/api-keys](https://cheapestimagen.com/app/api-keys)**.
 
@@ -183,7 +185,7 @@ Calls `GET /v1/models` and returns all 11 live models with their official upstre
 ## Frequently Asked Questions
 
 **Does the free trial work through MCP?**
-Yes. Every new account receives **40 free trial credits** valid for 7 days. They work identically via the web studio, REST API, and this MCP server at **1K resolution (`n = 1`) across all 11 core models**.
+Yes. Every new account receives **20 free trial credits** valid for 7 days. They work identically via the web studio, REST API, and this MCP server at **1K resolution (`n = 1`)** on GPT Image 2 / 2.5 / 2.6 (4 credits each) and Nano Banana 2 / 2.1 / 3 / Pro (10–15 credits).
 
 **How do I generate 8K images?**
 Pass `model: "nano-banana-3"` and an 8K size such as `"8192x8192"` (1:1) or `"7680x4320"` (16:9). Native 8K uses paid credits (24 credits = $0.024 at the $100 pack).
